@@ -1,0 +1,30 @@
+[project]
+name = "agent"
+version = "0.0.1"
+description = "LangGraph agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.0",
+    "langgraph>=1.0",
+    "python-dotenv>=1.0.1"
+]
+authors = [{name = "hzh"}]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio",   # LangGraph 支持异步，测试需要
+    "black",            # 代码格式化
+    "ruff",             # 快速 lint
+    "mypy",             # 类型检查
+    "jupyter",          # 如果你在 notebook 里调试
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]          # ← 在 src/ 目录下找包
+include = ["agent*"]  # ← 只包含以 agent 开头的包
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
